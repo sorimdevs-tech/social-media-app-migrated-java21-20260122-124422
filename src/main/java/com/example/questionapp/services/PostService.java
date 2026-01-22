@@ -31,6 +31,7 @@ public class PostService {
 
     @Autowired
     public void setLikeService(@Lazy LikeService likeService) {
+        Objects.requireNonNull(likeService, "likeService cannot be null");
         this.likeService = likeService;
     }
 
@@ -46,6 +47,7 @@ public class PostService {
             return new PostResponse(post,likes);}).collect(Collectors.toList());       //postları teker teker PostResponse a mapledik.
     }
     public Post getPostById(Long postId) {
+        Objects.requireNonNull(postId, "postId cannot be null");
         return postRepository.findById(postId).orElse(null);
     }
     public PostResponse getPostByIdWithLikes(Long postId) {
@@ -55,6 +57,7 @@ public class PostService {
     }
 
     public Post createPost(CreatePostRequest newPostRequest) {
+        Objects.requireNonNull(newPostRequest, "newPostRequest cannot be null");
         User user = userService.getUserById(newPostRequest.getUserId());            //önce user var mı onu kontrol ederiz.
         if(user==null){
             return null;
@@ -68,7 +71,8 @@ public class PostService {
         return postRepository.save(post);
     }
 
-    public Post updatePostById(Long postId, UpdatePostRequest updatePostRequest) {  //bütün postu değiştirmicez ki sadece title ve text alanlarını değiştiricez bu yüzden requests in içine UpdatePostRequest oluşturduk.
+    public Post updatePostById(Long postId, UpdatePostRequest updatePostRequest) {
+        Objects.requireNonNull(updatePostRequest, "updatePostRequest cannot be null");  //bütün postu değiştirmicez ki sadece title ve text alanlarını değiştiricez bu yüzden requests in içine UpdatePostRequest oluşturduk.
         Optional <Post> post = postRepository.findById(postId);
         if(post.isPresent()){
             Post updatePost = post.get();

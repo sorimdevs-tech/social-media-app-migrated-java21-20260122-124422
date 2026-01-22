@@ -26,17 +26,20 @@ public class CommentController {
     }
 
     @PostMapping
-    public Comment createComment(@RequestBody CreateCommentRequest createCommentRequest ){
+    public Comment createComment(@RequestBody CreateCommentRequest createCommentRequest ) {
+        Objects.requireNonNull(createCommentRequest, "createCommentRequest cannot be null");
         return commentService.createComment(createCommentRequest);
     }
 
     @GetMapping("/{commentId}")
-    public Comment getCommentById(@PathVariable Long commentId){
+    public Comment getCommentById(@PathVariable Long commentId) {
+        Objects.requireNonNull(commentId, "commentId cannot be null");
         return commentService.getCommentById(commentId);
     }
 
     @PutMapping("/{commentId}")
-    public Comment updateCommentById(@PathVariable Long commentId, @RequestBody UpdateCommentRequest updateCommentRequest){
+    public Comment updateCommentById(@PathVariable Long commentId, @RequestBody UpdateCommentRequest updateCommentRequest) {
+        Objects.requireNonNull(updateCommentRequest, "updateCommentRequest cannot be null");
         return commentService.updateCommentById(commentId,updateCommentRequest);
     }
 

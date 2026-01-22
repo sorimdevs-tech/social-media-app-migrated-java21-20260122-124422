@@ -39,10 +39,12 @@ public class LikeService {
     }
 
     public Like getLikeById(Long LikeId) {
+        Objects.requireNonNull(LikeId, "LikeId cannot be null");
         return likeRepository.findById(LikeId).orElse(null);
     }
 
     public Like createLike(CreateLikeRequest CreateLikeRequest) {
+        Objects.requireNonNull(CreateLikeRequest, "CreateLikeRequest cannot be null");
         User user = userService.getUserById(CreateLikeRequest.getUserId());
         Post post = postService.getPostById(CreateLikeRequest.getPostId());
         if(user != null && post != null) {
@@ -56,6 +58,7 @@ public class LikeService {
     }
 
     public void deleteLikeById(Long likeId) {
+        Objects.requireNonNull(likeId, "likeId cannot be null");
         likeRepository.deleteById(likeId);
     }
 

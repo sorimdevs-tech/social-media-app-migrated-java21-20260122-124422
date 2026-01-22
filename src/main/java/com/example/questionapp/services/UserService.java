@@ -36,15 +36,18 @@ public class UserService {
     }
 
     public User createUser(User user) {
+        Objects.requireNonNull(user, "user cannot be null");
         return userRepository.save(user);
     }
 
     public User getUserById(Long userId) {
+        Objects.requireNonNull(userId, "userId cannot be null");
         //user db de olmayabilir kontrol etmek lazım
         return userRepository.findById(userId).orElse(null);
     }
 
     public User updateUserById(Long userId, User newUser) {
+        Objects.requireNonNull(newUser, "newUser cannot be null");
         Optional<User> user = userRepository.findById(userId);
         if (user.isPresent()){  //user var mi
             User foundUser = user.get();
@@ -62,6 +65,7 @@ public class UserService {
     }
 
     public User getUserByUsername(String username) {
+        Objects.requireNonNull(username, "username cannot be null");
         return userRepository.findByUsername(username);
     }
 

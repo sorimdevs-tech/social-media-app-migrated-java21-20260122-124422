@@ -27,11 +27,13 @@ public class LikeController {
 
     @PostMapping
     public Like createLike(@RequestBody CreateLikeRequest createLikeRequest) {
+        Objects.requireNonNull(createLikeRequest, "createLikeRequest cannot be null");
         return likeService.createLike(createLikeRequest);
     }
 
     @GetMapping("/{likeId}")
     public Like getLikeById(@PathVariable Long likeId) {
+        Objects.requireNonNull(likeId, "likeId cannot be null");
         return likeService.getLikeById(likeId);
     }
 

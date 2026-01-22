@@ -32,7 +32,8 @@ public class UserController {
     }
 
     @GetMapping("/{userId}")
-    public UserResponse getUserById(@PathVariable Long userId){  //custom exception yapıcaz bütün metodlarda yapmamız gerekir aslında. custom exception = mesela bir user kontrolünde user db de yoksa not found hatası dönmemiz gerekir
+    public UserResponse getUserById(@PathVariable Long userId) {
+        Objects.requireNonNull(userId, "userId cannot be null");  //custom exception yapıcaz bütün metodlarda yapmamız gerekir aslında. custom exception = mesela bir user kontrolünde user db de yoksa not found hatası dönmemiz gerekir
         User user = userService.getUserById(userId);
         if(user==null){
             throw new UserNotFoundException();
@@ -41,7 +42,8 @@ public class UserController {
     }
 
     @PutMapping("/{userId}")   //update
-    public User updateUserById(@PathVariable Long userId, @RequestBody User newUser){
+    public User updateUserById(@PathVariable Long userId, @RequestBody User newUser) {
+        Objects.requireNonNull(newUser, "newUser cannot be null");
         return userService.updateUserById(userId, newUser);
     }
 

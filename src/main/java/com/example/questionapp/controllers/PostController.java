@@ -26,11 +26,13 @@ public class PostController {
 
     @PostMapping
     public Post createPost(@RequestBody CreatePostRequest newPostRequest) {
+        Objects.requireNonNull(newPostRequest, "newPostRequest cannot be null");
         return postService.createPost(newPostRequest);
     }
 
     /*@GetMapping("/{postId}")  //PathVariable =>   posts/postId  direk pathin kendisine bakar
     public Post getPostById(@PathVariable Long postId) {
+        Objects.requireNonNull(postId, "postId cannot be null");
         return postService.getPostById(postId);
     }*/
 
@@ -40,7 +42,8 @@ public class PostController {
     }
 
     @PutMapping("/{postId}")
-    public Post updatePostById(@PathVariable Long postId, @RequestBody UpdatePostRequest updatePostRequest){
+    public Post updatePostById(@PathVariable Long postId, @RequestBody UpdatePostRequest updatePostRequest) {
+        Objects.requireNonNull(updatePostRequest, "updatePostRequest cannot be null");
         return postService.updatePostById(postId,updatePostRequest);
     }
 

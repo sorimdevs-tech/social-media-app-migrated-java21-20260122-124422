@@ -16,6 +16,6 @@ public class JWTAuthenticationEntryPoint implements AuthenticationEntryPoint {  
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {  //eger bir hata yakalanırsa respondda unauthorized dönmesi için bu fonksiyon oluşturdum.
 
-        response.sendError(HttpServletResponse.SC_UNAUTHORIZED,authException.getMessage()); //response a erroru ekledik. 401 unauthorized
+        response.sendError(HttpServletResponse.SC_UNAUTHORIZED,authException.getMessage()); //response a erroru ekledik. 401 // TODO: Consider extracting as named constant unauthorized
     }
 }

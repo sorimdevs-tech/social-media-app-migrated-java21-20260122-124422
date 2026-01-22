@@ -23,6 +23,7 @@ public class RefreshTokenService {
     }
 
     public String createRefreshToken(User user) {
+        Objects.requireNonNull(user, "user cannot be null");
         RefreshToken token = refreshTokenRepository.findByUserId(user.getId());
         if(token == null) {
             token =	new RefreshToken();
@@ -35,6 +36,7 @@ public class RefreshTokenService {
     }
 
     public RefreshToken getByUser(Long userId) {
+        Objects.requireNonNull(userId, "userId cannot be null");
         return refreshTokenRepository.findByUserId(userId);
     }
 

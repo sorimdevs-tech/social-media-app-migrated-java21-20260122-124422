@@ -24,7 +24,8 @@ public class UserDetailsServiceImplementation implements UserDetailsService { //
         return JWTUserDetails.create(user);  //gelen user' i UserDetails olarak döner.
     }
 
-    public UserDetails loadUserById(Long id) {  //lazım olursa diye yazdım.
+    public UserDetails loadUserById(Long id) {
+        Objects.requireNonNull(id, "id cannot be null");  //lazım olursa diye yazdım.
         User user = userRepository.findById(id).get();
         return JWTUserDetails.create(user);
     }

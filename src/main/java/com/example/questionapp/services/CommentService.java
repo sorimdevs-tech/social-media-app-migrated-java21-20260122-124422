@@ -43,10 +43,12 @@ public class CommentService {
     }
 
     public Comment getCommentById(Long commentId) {
+        Objects.requireNonNull(commentId, "commentId cannot be null");
         return commentRepository.findById(commentId).orElse(null);
     }
 
     public Comment createComment(CreateCommentRequest createCommentRequest) {
+        Objects.requireNonNull(createCommentRequest, "createCommentRequest cannot be null");
         User user = userService.getUserById(createCommentRequest.getUserId());
         Post post = postService.getPostById(createCommentRequest.getPostId());
         if(user != null && post !=null) {
@@ -62,6 +64,7 @@ public class CommentService {
     }
 
     public Comment updateCommentById(Long commentId, @RequestBody UpdateCommentRequest updateCommentRequest) {
+        Objects.requireNonNull(updateCommentRequest, "updateCommentRequest cannot be null");
         Optional <Comment> comment = commentRepository.findById(commentId);
         if(comment.isPresent()){
             Comment updateComment = comment.get();
